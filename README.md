@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## RoleSync (Prototype)
 
 RoleSync is a clean internal-style HR prototype for AI-powered employee role assignment.
@@ -39,3 +40,7 @@ python -m ml.train
 
 This writes `ml/model.joblib`, after which predictions will use the trained model.
 
+=======
+# Role-Assignment-System
+21.4.26
+>>>>>>> e616836ca7cb8c3d7f8c7c132badc5bf112f1cdf
