@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}New Employee · RoleSync{% endblock %}
+
+{% block content %}
+  <div class="page">
+    <div class="page__header page__header--tight">
+      <div class="page__title">New employee profile</div>
+      <div class="page__subtitle">Create a profile and generate a recommendation.</div>
+    </div>
+
+    <div class="card card--form">
+      <form class="form" method="post" action="{{ url_for('employee_new_post') }}" enctype="multipart/form-data" data-validate="employee">
+        <div class="section">
+          <div class="section__label">BASIC INFORMATION</div>
+          <div class="grid grid--2">
+            <div class="field">
+              <label class="label" for="full_name">Full Name</label>
+              <input class="input" id="full_name" name="full_name" type="text" />
+            </div>
+            <div class="field">
+              <label class="label" for="employee_id">Employee ID</label>
+              <input class="input" id="employee_id" name="employee_id" type="text" />
+            </div>
+            <div class="field">
+              <label class="label" for="department">Department</label>
+              <select class="select" id="department" name="department">
+                <option value="">Select…</option>
+                <option>Engineering</option>
+                <option>Marketing</option>
+                <option>Operations</option>
+                <option>Finance</option>
+                <option>Design</option>
+                <option>HR</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="years_experience">Years of Experience</label>
+              <input class="input" id="years_experience" name="years_experience" type="number" min="0" max="60" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section__label">SKILLS</div>
+          <div class="field">
+            <label class="label" for="skill_input">Skills</label>
+            <input class="input" id="skill_input" type="text" placeholder="Type a skill and press Enter" data-skill-input />
+            <input type="hidden" name="skills" id="skills_hidden" data-skill-hidden />
+            <div class="helper">Add skills like Python, SQL, Figma, Communication.</div>
+            <div class="tag-row" data-skill-tags></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section__label">PERFORMANCE</div>
+          <div class="grid grid--2">
+            <div class="field">
+              <label class="label" for="performance_level">Performance Level</label>
+              <select class="select" id="performance_level" name="performance_level">
+                <option value="">Select…</option>
+                <option>Exceptional</option>
+                <option>Strong</option>
+                <option>Meets Expectations</option>
+                <option>Needs Improvement</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="last_appraisal_score">Last Appraisal Score (0–100)</label>
+              <input class="input" id="last_appraisal_score" name="last_appraisal_score" type="number" min="0" max="100" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section__label">JOB PREFERENCES</div>
+          <div class="grid grid--2">
+            <div class="field">
+              <label class="label" for="preferred_role_type">Preferred Role Type</label>
+              <select class="select" id="preferred_role_type" name="preferred_role_type">
+                <option value="">Select…</option>
+                <option>Technical</option>
+                <option>Managerial</option>
+                <option>Creative</option>
+                <option>Analytical</option>
+                <option>Client-Facing</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="preferred_work_mode">Preferred Work Mode</label>
+              <select class="select" id="preferred_work_mode" name="preferred_work_mode">
+                <option value="">Select…</option>
+                <option>Remote</option>
+                <option>Hybrid</option>
+                <option>On-site</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label">Open to Relocation</div>
+            <div class="radio-row">
+              <label class="radio">
+                <input type="radio" name="open_to_relocation" value="Yes" />
+                <span>Yes</span>
+              </label>
+              <label class="radio">
+                <input type="radio" name="open_to_relocation" value="No" />
+                <span>No</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section__label">RESUME UPLOAD (optional)</div>
+          <div class="field">
+            <label class="label" for="resume">Upload Resume (PDF or .txt — optional)</label>
+            <input class="input input--file" id="resume" name="resume" type="file" accept=".pdf,.txt" />
+            <div class="helper">If provided, key skills will be extracted automatically</div>
+          </div>
+        </div>
+
+        <div class="section section--submit">
+          <button class="button button--primary button--full" type="submit">Generate Role Recommendation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+

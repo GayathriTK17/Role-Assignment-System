@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Recommendation · RoleSync{% endblock %}
+
+{% block content %}
+  <div class="page">
+    <div class="page__header">
+      <div class="page__title">Recommendation</div>
+      <div class="page__subtitle">AI role matching output with alternatives and HR actions.</div>
+    </div>
+
+    <div class="split">
+      <div class="split__left">
+        <div class="card">
+          <div class="card__header">
+            <div class="card__title">Employee profile</div>
+          </div>
+
+          <div class="kv">
+            <div class="kv__row">
+              <div class="kv__label">Name</div>
+              <div class="kv__value">{{ employee.full_name }}</div>
+            </div>
+            <div class="kv__row">
+              <div class="kv__label">Department</div>
+              <div class="kv__value">{{ employee.department }}</div>
+            </div>
+            <div class="kv__row">
+              <div class="kv__label">Experience</div>
+              <div class="kv__value">{{ employee.years_experience }} years</div>
+            </div>
+            <div class="kv__row">
+              <div class="kv__label">Performance</div>
+              <div class="kv__value">{{ employee.performance_level }}</div>
+            </div>
+          </div>
+
+          <div class="spacer-24"></div>
+          <div class="label">Skills</div>
+          <div class="tag-row">
+            {% for s in employee.skills %}
+              <span class="tag">{{ s }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="split__right">
+        <div class="card">
+          <div class="card__header">
+            <div class="card__title">Recommended Role</div>
+          </div>
+
+          <div class="role-name">{{ rec.recommended_role }}</div>
+
+          <div class="confidence">
+            <div class="bar" aria-hidden="true">
+              <div class="bar__fill" style="width: {{ (rec.confidence * 100) | round(0) }}%"></div>
+            </div>
+            <div class="helper">{{ (rec.confidence * 100) | round(0) }}% confidence</div>
+          </div>
+
+          <div class="spacer-24"></div>
+          <div class="card__subheader">Alternative roles</div>
+
+          <div class="table-wrap">
+            <table class="table table--compact">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th class="t-right">Confidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for a in rec.alternatives %}
+                  <tr>
+                    <td>{{ a.role }}</td>
+                    <td class="t-right">{{ (a.confidence * 100) | round(0) }}%</td>
+                  </tr>
+                {% else %}
+                  <tr>
+                    <td colspan="2" class="table__empty">No alternatives available.</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spacer-24"></div>
+          <div class="actions">
+            <form method="post" action="{{ url_for('recommendation_action', employee_id=employee.employee_id) }}">
+              <input type="hidden" name="action" value="approve" />
+              <button class="button button--success" type="submit">Approve Recommendation</button>
+            </form>
+
+            <form method="post" action="{{ url_for('recommendation_action', employee_id=employee.employee_id) }}">
+              <input type="hidden" name="action" value="override" />
+              <button class="button" type="submit">Override &amp; Assign Different Role</button>
+            </form>
+
+            <form method="post" action="{{ url_for('recommendation_action', employee_id=employee.employee_id) }}">
+              <input type="hidden" name="action" value="request_info" />
+              <button class="button" type="submit">Request More Info</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

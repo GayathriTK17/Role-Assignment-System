@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Overview · RoleSync{% endblock %}
+
+{% block content %}
+  <div class="page">
+    <div class="page__header">
+      <div class="page__title">Overview</div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-card__label">Total Employees</div>
+        <div class="metric-card__value">{{ metrics.total_employees }}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__label">Pending Recommendations</div>
+        <div class="metric-card__value">{{ metrics.pending_recs }}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__label">Roles Available</div>
+        <div class="metric-card__value">{{ metrics.roles_available }}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__label">Avg. Confidence Score</div>
+        <div class="metric-card__value">{{ metrics.avg_conf }}%</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__header">
+        <div class="card__title">Recent employee submissions</div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Submitted</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in recent %}
+              <tr>
+                <td>{{ e.full_name }}</td>
+                <td>{{ e.department }}</td>
+                <td>{{ e.created_at_display }}</td>
+                <td>
+                  {% if e.status == 'Pending' %}
+                    <span class="badge badge--warning">Pending</span>
+                  {% elif e.status == 'Matched' %}
+                    <span class="badge badge--success">Matched</span>
+                  {% else %}
+                    <span class="badge badge--accent">Reviewed</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="4" class="table__empty">No submissions yet.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

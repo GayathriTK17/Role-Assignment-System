@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Settings · RoleSync{% endblock %}
+
+{% block content %}
+  <div class="page">
+    <div class="page__header">
+      <div class="page__title">Settings</div>
+      <div class="page__subtitle">Prototype settings (non-functional).</div>
+    </div>
+
+    <div class="card">
+      <div class="kv">
+        <div class="kv__row">
+          <div class="kv__label">Data source</div>
+          <div class="kv__value">MongoDB</div>
+        </div>
+        <div class="kv__row">
+          <div class="kv__label">Model</div>
+          <div class="kv__value">Random Forest (when trained)</div>
+        </div>
+        <div class="kv__row">
+          <div class="kv__label">Resume parsing</div>
+          <div class="kv__value">NLTK keyword extraction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

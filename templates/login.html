@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set show_sidebar = false %}
+{% block title %}RoleSync{% endblock %}
+
+{% block content %}
+  <div class="page page--center">
+    <div class="card card--auth">
+      <div class="auth__title">RoleSync</div>
+      <div class="auth__subtitle">Intelligent role matching for your workforce</div>
+
+      <form class="form" method="post" action="{{ url_for('login_post') }}">
+        <div class="field">
+          <label class="label" for="employee_id">Employee ID</label>
+          <input class="input" id="employee_id" name="employee_id" type="text" autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" />
+        </div>
+
+        <button class="button button--primary" type="submit">Sign in</button>
+      </form>
+
+      <div class="auth__footer">HR Admin? Sign in above.</div>
+    </div>
+  </div>
+{% endblock %}
+

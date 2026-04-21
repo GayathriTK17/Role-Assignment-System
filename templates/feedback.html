@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Feedback · RoleSync{% endblock %}
+
+{% block content %}
+  <div class="page">
+    <div class="page__header">
+      <div class="page__title">Feedback</div>
+      <div class="page__subtitle">Review past recommendations and feed outcomes back into learning.</div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Employee Name</th>
+              <th>Recommended Role</th>
+              <th>Assigned Role</th>
+              <th>Match?</th>
+              <th>Performance After</th>
+              <th>Feedback Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}
+              <tr>
+                <td>{{ r.name }}</td>
+                <td>{{ r.recommended_role }}</td>
+                <td>{{ r.assigned_role }}</td>
+                <td>
+                  {% if r.match == 'Yes' %}
+                    <span class="text-success">Yes</span>
+                  {% elif r.match == 'No' %}
+                    <span class="text-muted">No</span>
+                  {% else %}
+                    <span class="text-muted">—</span>
+                  {% endif %}
+                </td>
+                <td>{{ r.performance_after }}</td>
+                <td>{{ r.feedback_date }}</td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="table__empty">No recommendations yet.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="spacer-24"></div>
+
+    <div class="card">
+      <div class="card__header">
+        <div class="card__title">Submit new feedback</div>
+      </div>
+
+      <form class="form" method="post" action="{{ url_for('feedback_post') }}">
+        <div class="grid grid--3">
+          <div class="field">
+            <label class="label" for="employee_id">Employee ID</label>
+            <input class="input" id="employee_id" name="employee_id" type="text" />
+          </div>
+          <div class="field">
+            <label class="label" for="actual_role">Assigned Role</label>
+            <input class="input" id="actual_role" name="actual_role" type="text" placeholder="e.g. Data Analyst" />
+          </div>
+          <div class="field">
+            <label class="label" for="performance_after">Performance After</label>
+            <input class="input" id="performance_after" name="performance_after" type="text" placeholder="e.g. Improved" />
+          </div>
+        </div>
+
+        <button class="button button--primary" type="submit">Submit Feedback</button>
+        <div class="helper">Training can be run via <span class="mono">python -m ml.train</span> once enough feedback exists.</div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
